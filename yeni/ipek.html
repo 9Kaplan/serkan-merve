@@ -382,7 +382,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
 
   // parmak: ilk 7 pikselde yön belli olur (yana çekiş ve düz dokunuş sayfayı oynatmaz), sonra sayfa parmağa yapışır
   var y0 = 0, x0 = 0, bas = 0, cek = 0, iz = [], kayiyordu = 0;
-  function sinir(p) { var en = SON * ref; return p < 0 ? p * .28 : p > en ? en + (p - en) * .28 : p; }
+  function sinir(p) { var en = SON * ref; return p < 0 ? p * .28 : Math.min(p, en); }  // son sayfada aşağı doğru hiç oynamaz
   kap.addEventListener('touchstart', function (e) {
     dokundu = 1; if (e.touches.length > 1) { if (tut) { tut = 0; suz(hedef); } cek = -1; return; }
     var T = e.target; cek = T.tagName === 'TEXTAREA' && T.scrollHeight > T.clientHeight + 2 && document.activeElement === T ? -1 : 0; if (cek) return;
