@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selcen Merve ve Serkan, davetiyeler</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Selcen Merve ve Serkan, davetiyeler">
+<meta property="og:description" content="10 Temmuz 2027, Çırağan Sarayı">
+<meta property="og:url" content="https://9kaplan.github.io/serkan-merve/yeni/">
+<meta property="og:image" content="https://9kaplan.github.io/serkan-merve/yeni/on-index.jpg">
+<meta property="og:locale" content="tr_TR">
+<link rel="stylesheet" href="fontlar.css">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: #efe8dd; color: #54452f; font: 500 19px/1.3 'Cormorant', Georgia, serif; -webkit-tap-highlight-color: transparent; }
+main { max-width: 900px; margin: auto; padding: 22px 16px 28px; }
+h1 { font: 400 clamp(27px, 8vw, 44px)/1.1 'Bodoni Moda', serif; text-align: center; margin-bottom: 18px; }
+#liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+@media (min-width: 720px) { #liste { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#liste button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: center; }
+#liste img { display: block; width: 100%; aspect-ratio: 390 / 700; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px #cdb58c, 0 10px 22px rgba(80, 60, 30, .25); margin-bottom: 8px; }
+#sahne { position: fixed; inset: 0; background: #efe8dd; z-index: 5; } #sahne[hidden] { display: none; }
+#sahne iframe { width: 100%; height: 100%; border: 0; display: block; }
+#geri { position: absolute; left: 10px; top: 10px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 99px; background: rgba(255, 252, 246, .9); color: #54452f; font: 600 18px/1 'Cormorant', serif; box-shadow: 0 0 0 1px #cdb58c, 0 3px 10px rgba(60, 40, 20, .25); display: flex; align-items: center; gap: 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main><h1>Selcen Merve ve Serkan</h1><div id="liste">
+<button data-ad="dantel"><img src="on-dantel.webp" alt="">Fildişi dantel</button>
+<button data-ad="ipek"><img src="on-ipek.webp" alt="">İpek ve güller</button>
+<button data-ad="gece"><img src="on-gece.webp" alt="">Boğaz gecesi</button>
+<button data-ad="gravur"><img src="on-gravur.webp" alt="">Mavi gravür</button>
+</div></main>
+<div id="sahne" hidden><button id="geri"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600"><path d="M15 5l-7 7 7 7"/></svg>Diğerleri</button></div>
+<script>/*GOMULU*/</script>
+<script>
+{
+  const sahne = document.getElementById('sahne'), G = window.GOMULU;
+  const kapat = () => { const f = sahne.querySelector('iframe'); if (f) f.remove(); sahne.hidden = true; };
+  const ac = ad => {
+    kapat(); const f = document.createElement('iframe'); f.title = 'Davetiye';
+    if (G) f.srcdoc = G.sayfa[ad].replace(/@@([^@]+)@@/g, (_, y) => G.dosya[y]); else f.src = ad + '.html';
+    sahne.prepend(f); sahne.hidden = false;
+  };
+  const bak = () => { const ad = location.hash.slice(1); if (document.querySelector(`[data-ad="${ad}"]`)) ac(ad); else kapat(); };
+  document.querySelectorAll('[data-ad]').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.ad; }));
+  document.getElementById('geri').addEventListener('click', () => { location.hash = 'hepsi'; });
+  addEventListener('hashchange', bak); bak();
+}
+</script>
+</body>
+</html>
