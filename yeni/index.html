@@ -372,7 +372,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
     konum = x / ref; hiz = (konum - once) * 60; serit.style.transform = 'translate3d(0,' + -(x + kay) + 'px,0)';
     $('ray').lastChild.style.transform = 'translate3d(0,' + (Math.max(0, Math.min(1, konum / SON)) * rayBoy).toFixed(2) + 'px,0)';
     if (basla) hepsi.forEach(function (s, i) { if (Math.abs(konum - i) < .78 && !s.classList.contains('gor')) { s.classList.add('gor'); setTimeout(function () { s.classList.add('durdu'); }, i ? 4600 : 6500); } });
-    var y = Math.round(konum); if (y !== sayfa && Math.abs(konum - y) < .02) { sayfa = y; var od = document.activeElement; if (od && /INPUT|TEXTAREA/.test(od.tagName) && !hepsi[y].contains(od)) od.blur(); if (navigator.vibrate && dokundu) try { navigator.vibrate(7); } catch (e) {} }
+    var y = Math.round(konum); if (y !== sayfa && Math.abs(konum - y) < .02) { sayfa = y; var od = document.activeElement; if (od && /INPUT|TEXTAREA/.test(od.tagName) && !hepsi[y].contains(od)) od.blur(); }
   }
   function uyan() { if (!bekliyor) { bekliyor = 1; requestAnimationFrame(kur); } }
   function suz(n, hizi) { hedef = Math.max(0, Math.min(SON, n)); var k = hedef * ref - x; if (az) { x = hedef * ref; v = 0; return uyan(); } var enc = Math.abs(k) * AGIR.hiz; v = Math.max(-enc, Math.min(enc, hizi || 0)); gecen = 0; sonZ0 = performance.now(); uyan(); }
