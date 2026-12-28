@@ -8,7 +8,7 @@
 <title>Düğün davetiyesi</title>
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Selcen Merve ve Serkan evleniyor">
+<meta property="og:title" content="Selcen Merve &amp; Serkan evleniyor">
 <meta property="og:description" content="10 Temmuz 2027, Çırağan Sarayı. Davetiyeyi açmak için dokunun.">
 <meta property="og:url" content="https://9kaplan.github.io/serkan-merve/yeni/dantel.html">
 <meta property="og:image" content="https://9kaplan.github.io/serkan-merve/yeni/on-dantel.jpg">
@@ -141,8 +141,10 @@ h2 .yazi { -webkit-mask: none; mask: none; }
 .inci { flex: none; width: calc(7 * var(--u)); height: calc(7 * var(--u)); margin: 0 calc(2.5 * var(--u)); border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 8%, #f6ecdf 42%, #cdb898 88%); box-shadow: 0 1px 2px rgba(95, 68, 36, .45); transform: scale(0); } .inci:nth-child(2) { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
 .gor .inci { transform: none; transition: transform .8s cubic-bezier(.3, 1.5, .5, 1) calc(var(--d, 0s) + .1s); }
 h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
-#s1 > .sus { margin-bottom: calc(20 * var(--u)); } #s1 .isim { font-size: calc(100 * var(--y)); } #s1 .isim .yazi + .yazi { margin-top: -.36em; }
-#s1 .ve { font: 400 calc(54 * var(--y))/.7 'Great Vibes', cursive; color: var(--alt); margin: calc(9 * var(--u)) 0 calc(12 * var(--u)); }
+#s1 > .sus { margin-bottom: calc(20 * var(--u)); } #s1 .isim { font-size: calc(100 * var(--y)); } #s1 .isim .yazi { position: relative; } #s1 .isim .yazi + .yazi { margin-top: -.45em; }
+/* iki ismin arasındaki süs: ince altın çizgiler arasında italik & */
+.ve { display: flex; align-items: center; justify-content: center; gap: calc(13 * var(--u)); font: italic 500 calc(60 * var(--y))/.8 'Cormorant', serif; color: #a87634; } .ve::before, .ve::after { content: ''; width: calc(70 * var(--u)); height: 1px; background: linear-gradient(90deg, transparent, var(--cizgi)); } .ve::after { background: linear-gradient(-90deg, transparent, var(--cizgi)); }
+#s1 .ve { margin: calc(11 * var(--u)) 0 calc(14 * var(--u)); } #isim1 .yazi:first-child:not(:last-child) { left: calc(-25 * var(--u)); } #isim1 .yazi + .yazi { left: calc(17 * var(--u)); }
 #s1 { padding-bottom: calc(50 * var(--u)); } #s1 .alt { margin-top: calc(14 * var(--u)); } #s1 .tar { margin-top: calc(12 * var(--u)); font-size: calc(27 * var(--y)); letter-spacing: .03em; }
 .ic { transform: scale(.93); } .gor .ic { transform: none; transition: transform 2.6s var(--gir); }
 #s2 p { font: italic 500 calc(35.5 * var(--y))/1.3 'Cormorant'; } #s2 .dizi { margin: calc(24 * var(--u)) 0 calc(20 * var(--u)); } #s2 .sus { margin: calc(20 * var(--u)) 0; } #s2 .aile { font-size: calc(23 * var(--y)); display: flex; gap: calc(34 * var(--u)); } #s2 .aile:empty { display: none; }
@@ -197,7 +199,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
 .kart .yer { width: 100%; } .kart input, .kart textarea { display: block; width: 100%; height: calc(52 * var(--k)); padding: 0 calc(16 * var(--k)); border: 1px solid transparent; border-image: var(--kutu) 104 fill / calc(26 * var(--k)) / calc(12 * var(--k)) stretch; background: none; border-radius: 0; outline: 0; resize: none; -webkit-appearance: none; appearance: none; font: 600 max(18px, calc(22 * var(--k)))/1.3 'Cormorant', serif; color: var(--ink); text-align: center; } .kart textarea { height: calc(116 * var(--k)); padding: calc(12 * var(--k)) calc(16 * var(--k)); touch-action: pan-y; overscroll-behavior: contain; }
 .kart ::placeholder { color: #8a6a38; opacity: 1; font-style: italic; font-weight: 500; } .kart .hap { margin-top: calc(12 * var(--k)); width: calc(180 * var(--k)); height: calc(50 * var(--k)); } .form [readonly] { cursor: pointer; caret-color: transparent; }
 /* kapanış */
-#s9 { padding-bottom: calc(40 * var(--u)); } #s9 .imza { font-size: calc(61 * var(--y)); margin: calc(16 * var(--u)) 0 calc(18 * var(--u)); } #s9 .imza .yazi + .yazi { margin-top: -.42em; } #s9 .soz { font: italic 500 calc(31 * var(--y))/1.28 'Cormorant'; margin: calc(20 * var(--u)) 0 calc(18 * var(--u)); } #s9 .alttar { font-size: calc(23.5 * var(--y)); line-height: 1.3; margin-top: calc(14 * var(--u)); }
+#s9 { padding-bottom: calc(40 * var(--u)); } #s9 .imza { font-size: calc(61 * var(--y)); margin: calc(16 * var(--u)) 0 calc(18 * var(--u)); } #s9 .imza .ve { font-size: calc(44 * var(--y)); margin: calc(5 * var(--u)) 0 calc(8 * var(--u)); } #s9 .imza .ve::before, #s9 .imza .ve::after { width: calc(54 * var(--u)); } #s9 .soz { font: italic 500 calc(31 * var(--y))/1.28 'Cormorant'; margin: calc(20 * var(--u)) 0 calc(18 * var(--u)); } #s9 .alttar { font-size: calc(23.5 * var(--y)); line-height: 1.3; margin-top: calc(14 * var(--u)); }
 .asagi { position: absolute; bottom: 7.2%; left: 50%; width: 96px; margin-left: -48px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: max(17px, calc(22 * var(--y))); font-weight: 600; gap: calc(6 * var(--u)); } .asagi i { width: 1px; height: calc(30 * var(--u)); background: linear-gradient(transparent, var(--cizgi)); position: relative; } .asagi i::after { content: ''; position: absolute; left: -3px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 8%, #f0dfc4 45%, #b98f55); animation: damla 2.4s cubic-bezier(.6, 0, .4, 1) infinite; } @keyframes damla { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 75% { transform: translateY(calc(30 * var(--u))); opacity: 1; } 100% { transform: translateY(calc(34 * var(--u))); opacity: 0; } }
 #muzik { --pay: -13px; position: fixed; z-index: 6; top: max(14px, env(safe-area-inset-top)); right: max(14px, calc(50vw - var(--w) / 2 + 14px)); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .8s ease; } .isimler #muzik { opacity: 1; pointer-events: auto; }
 #muzik::before { content: ''; position: absolute; top: var(--pay); right: var(--pay); bottom: var(--pay); left: var(--pay); background: var(--yuvar) 0 0 / 100% 100%; } #muzik span { position: relative; display: flex; gap: 3px; align-items: center; height: 16px; } #muzik span i { width: 2px; height: 100%; background: var(--alt); border-radius: 2px; transform: scaleY(.22); } #muzik[aria-pressed=true] i { animation: ses 1s ease-in-out infinite alternate; } #muzik i:nth-child(2) { animation-delay: -.55s !important; } #muzik i:nth-child(3) { animation-delay: -.25s !important; } #muzik i:nth-child(4) { animation-delay: -.8s !important; } @keyframes ses { to { transform: scaleY(1); } }
@@ -211,7 +213,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
 <div id="sahne" aria-hidden="true"><img id="kapi" src="kapi.jpg" alt=""><video id="film" src="acilis.mp4" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1"></video><div id="son"><div id="duvar"><img src="duvar.jpg" alt=""></div><div id="dantel"><img src="dantel-ust.webp" alt=""><img src="dantel-alt.webp" alt=""></div></div><div class="kanat"></div><div class="kanat"></div><div id="huzme"></div><canvas id="toz"></canvas></div>
 
 <main id="kap" tabindex="-1" inert><div id="serit">
-  <section id="s1"><div class="sus" style="--d:.2s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><div class="ic"><h1 class="isim" id="isim1"></h1><p class="ve r" style="--d:1.75s">ve</p><div class="isim" id="isim2"></div></div>
+  <section id="s1"><div class="sus" style="--d:.2s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><div class="ic"><h1 class="isim" id="isim1"></h1><p class="ve r" style="--d:1.75s" aria-label="ve"><span aria-hidden="true">&amp;</span></p><div class="isim" id="isim2"></div></div>
     <div class="dizi alt" style="--d:3.1s"><i class="inci"></i><i class="inci"></i><i class="inci"></i></div><p class="tar"><span class="sat" style="--d:3.25s"><span data-m="uzun"></span></span></p>
     <button class="asagi r" style="--d:4.1s" aria-label="Sonraki sayfa"><span>Kaydırın</span><i></i></button></section>
   <section id="s2"><div class="arma in"><img src="arma.webp" alt=""></div><div class="dizi" style="--d:.3s"><i class="inci"></i><i class="inci"></i><i class="inci"></i></div><p id="metin"></p><div class="sus" style="--d:.95s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><div class="aile r" style="--d:.95s" id="aile"></div><button class="asagi r" style="--d:1.6s" aria-label="Sonraki sayfa"><i></i></button></section>
@@ -236,7 +238,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
     <form id="dilek"><label class="r" style="--d:.42s">Adınız soyadınız<input name="ad" autocomplete="name" maxlength="60" required></label>
       <label class="r" style="--d:.54s">Mesajınız<textarea name="mesaj" rows="4" maxlength="600" readonly data-kart="Mesajınız" data-ack="İçinizden geldiği gibi yazın."></textarea></label>
       <button class="hap r" style="--d:.7s">Gönder</button></form><p class="tamam" role="status"></p><button class="asagi r" style="--d:1.6s" aria-label="Sonraki sayfa"><i></i></button></section>
-  <section id="s9"><div class="arma in"><img src="arma.webp" alt=""></div><p class="imza"><span class="yazi" style="--d:.3s;--s:1.4s" data-m="ilk"></span><span class="yazi" style="--d:1.1s;--s:1.2s" data-m="iki"></span></p>
+  <section id="s9"><div class="arma in"><img src="arma.webp" alt=""></div><div class="imza"><span class="yazi" style="--d:.3s;--s:1.4s" data-m="ilk"></span><p class="ve r" style="--d:.9s" aria-label="ve"><span aria-hidden="true">&amp;</span></p><span class="yazi" style="--d:1.2s;--s:1.1s" data-m="iki"></span></div>
     <div class="dizi" style="--d:.9s"><i class="inci"></i><i class="inci"></i><i class="inci"></i></div><p class="soz r" style="--d:1.2s">Orada olmanız,<br>bu günü tamamlayacak.</p><div class="sus" style="--d:1.5s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><p class="alttar r" style="--d:1.7s"><span data-m="uzun"></span><br><span data-m="mekan"></span></p></section>
 </div></main>
 <div id="on" aria-hidden="true"><img src="cerceve.webp" alt=""><div id="ray"><b></b></div></div>
@@ -279,7 +281,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
 
   var utc = function (s) { return new Date(s).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''); };
   D.takvimLinki = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + '&text=' + encodeURIComponent((D.ilkIsim === 'damat' ? D.damat + ' ve ' + D.gelin : D.gelin + ' ve ' + D.damat) + ' düğün')
+    + '&text=' + encodeURIComponent((D.ilkIsim === 'damat' ? D.damat + ' & ' + D.gelin : D.gelin + ' & ' + D.damat) + ' düğün')
     + '&dates=' + utc(D.davetBaslangic || D.baslangic) + '/' + utc(D.bitis)
     + '&location=' + encodeURIComponent(D.mekan.ad + ', ' + D.mekan.adres);
   var k = encodeURIComponent(D.mekan.ad + ', ' + D.mekan.adres);
@@ -299,9 +301,9 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
 (function () {
   var D = window.DAVET, t = D.tarih, kok = document.documentElement, $ = function (i) { return document.getElementById(i); }, az = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ilk = D.ilkIsim === 'damat' ? D.damat : D.gelin, iki = D.ilkIsim === 'damat' ? D.gelin : D.damat, adr = D.mekan.adres.split(', ');
-  var m = { uzun: t.gun + ' ' + t.ay + ' ' + t.yil, gun: t.gun, ay: t.ay.toLocaleUpperCase('tr'), yil: t.yil, hafta: t.haftaGunu, yemek: t.yemek, saat: t.saat, mekan: D.mekan.ad, semt: adr.slice(-2).join(', '), ilk: ilk, iki: 've ' + iki };
+  var m = { uzun: t.gun + ' ' + t.ay + ' ' + t.yil, gun: t.gun, ay: t.ay.toLocaleUpperCase('tr'), yil: t.yil, hafta: t.haftaGunu, yemek: t.yemek, saat: t.saat, mekan: D.mekan.ad, semt: adr.slice(-2).join(', '), ilk: ilk, iki: iki };
   document.querySelectorAll('[data-m]').forEach(function (e) { e.textContent = m[e.dataset.m]; });
-  document.title = ilk + ' ve ' + iki; $('yol').href = $('yer').href = D.harita.google; $('yer').setAttribute('aria-label', D.mekan.ad + ', haritada aç'); $('takvim').href = D.takvimLinki; if (/iP(hone|ad|od)/.test(navigator.userAgent) && /^http/.test(location.protocol)) { $('takvim').href = 'dugun.ics'; $('takvim').removeAttribute('target'); }
+  document.title = ilk + ' & ' + iki; $('yol').href = $('yer').href = D.harita.google; $('yer').setAttribute('aria-label', D.mekan.ad + ', haritada aç'); $('takvim').href = D.takvimLinki; if (/iP(hone|ad|od)/.test(navigator.userAgent) && /^http/.test(location.protocol)) { $('takvim').href = 'dugun.ics'; $('takvim').removeAttribute('target'); }
   function el(ad, sinif, yazi, d) { var e = document.createElement(ad); if (sinif) e.className = sinif; if (yazi) e.textContent = yazi; if (d != null) e.style.setProperty('--d', d + 's'); return e; }
   var g = 0; [[ilk, 'isim1'], [iki, 'isim2']].forEach(function (x, k) { if (k) g = 1.9; x[0].split(' ').forEach(function (s) { $(x[1]).append(el('span', 'yazi', s, g)); g += .75; }); });
   ['En mutlu günümüzde', 'sizi aramızda görmekten', 'onur duyarız.'].forEach(function (s, i) { var a = el('span', 'sat', '', .1 + i * .17); a.append(el('span', '', s)); $('metin').append(a); });
