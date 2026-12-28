@@ -80,6 +80,7 @@
 :root { --oran: 1; --y: calc(var(--u) / var(--oran)); --h: 100vh; --w: min(100vw, 480px, 62vh); --u: min(calc(var(--w) / 390), calc(100vh / 740)); --ink: #44331f; --alt: #74501f; --cizgi: #b98f55; --gir: cubic-bezier(.19, 1, .22, 1); --yavas: cubic-bezier(.65, 0, .35, 1); }
 @supports (height: 100dvh) { :root { --h: 100dvh; --w: min(100vw, 480px, 62dvh); --u: min(calc(var(--w) / 390), calc(100dvh / 740)); } }
 @media (max-width: 480px) { :root { --w: 100vw; } }
+:root { --k: max(var(--u), .88px); --kutu: url(kutu.webp); --secim: url(secim.webp); --secili: url(secili.webp); --yuvar: url(yuvarlak.webp); }
 * { box-sizing: border-box; margin: 0; font-variant-numeric: lining-nums; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #e9dfd0; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body { font: 600 calc(23 * var(--y))/1.45 'Cormorant', Georgia, serif; color: var(--ink); }
@@ -112,20 +113,22 @@ img, video { display: block; } a { color: inherit; text-decoration: none; } butt
 #parla { position: absolute; left: 50%; top: 49.9%; width: 19%; height: 14.4%; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; }
 #parla::after { content: ''; position: absolute; top: -20%; right: -20%; bottom: -20%; left: -20%; background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, .85) 50%, transparent 58%); transform: translateX(-80%); animation: parla 4.6s ease-in-out 1.6s infinite; }
 @keyframes parla { 0%, 20% { transform: translateX(-80%); } 60%, 100% { transform: translateX(80%); } }
-.hap { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: max(48px, calc(50 * var(--u))); padding: 0 1.4em; border-radius: 99px; font: 600 max(18px, calc(22 * var(--y)))/1 'Cormorant', serif; letter-spacing: .02em; color: #44331f; background: radial-gradient(120% 90% at 28% 8%, #fff, rgba(255, 255, 255, 0) 55%), linear-gradient(168deg, #fffdf8, #f3e9da 52%, #e8dac5); box-shadow: 0 0 0 1px #c69d63, 0 0 0 4px #fbf5ea, 0 0 0 5px #d3b07c, 0 calc(9 * var(--u)) calc(20 * var(--u)) rgba(94, 68, 36, .27); transition: transform .25s ease; }
-.hap:active, #ac:active .hap { transform: scale(.965); }
+/* düğmeler: altın kenarlı sedef plaka (ham/dugme.py). Köşeler çerçevenin içe kıvrılan köşesidir; --k: düğme birimi, küçük telefonda parmağa göre küçülmez */
+.hap { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: .5em; width: calc(218 * var(--k)); height: calc(56 * var(--k)); padding: 0 0 calc(1 * var(--k)); font: 700 max(19px, calc(24 * var(--y)))/1 'Cormorant', serif; letter-spacing: .015em; color: #4a3317; text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+.hap::before { content: ''; position: absolute; z-index: -1; top: calc(-12 * var(--k)); right: calc(-12 * var(--k)); bottom: calc(-12 * var(--k)); left: calc(-12 * var(--k)); background: url(dugme.webp) 0 0 / 100% 100% no-repeat; transition: transform .3s ease, filter .3s ease; }
+.hap:active::before, #ac:active .hap::before { transform: scale(.975); filter: brightness(.95); }
 #ac .alti { position: absolute; bottom: 8.5%; left: 0; right: 0; display: flex; justify-content: center; }
 #ac.gitti { pointer-events: none; opacity: 0; transition: opacity .35s ease; }
 
 /* ---- sayfalar ---- */
-#kap { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: none; scroll-snap-type: y mandatory; outline: 0; scrollbar-width: none; }
-#kap::-webkit-scrollbar { display: none; } .kilit #kap { overflow: hidden; visibility: hidden; } .kilit.isimler #kap { visibility: visible; }
-section { position: relative; width: var(--w); height: var(--h); margin: 0 auto; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#kap { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; overscroll-behavior: none; touch-action: pinch-zoom; outline: 0; } #serit { will-change: transform; }
+.kilit #kap { visibility: hidden; } .kilit.isimler #kap { visibility: visible; }
+section { position: relative; width: var(--w); height: var(--h); margin: 0 auto; overflow: hidden; overflow: clip; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 /* geliş: sayfa yerine otururken parçalar sırayla (--d) buğudan netleşir. Gidişte hiçbir şey solmaz; sayfa parmakla kayar, çerçevenin arkasına girer */
 .r, .in, .sat > span, h2 .yazi, .mad, .akis span { opacity: 0; filter: blur(calc(8 * var(--u))); transform: translateY(calc(30 * var(--u))); } .in { transform: translateY(calc(34 * var(--u))) scale(.955); }
-.gor .r, .gor .in, .gor .sat > span, .gor h2 .yazi, .gor .mad, .gor .akis span { opacity: 1; filter: blur(0); transform: none; transition: opacity .75s ease-out var(--d, 0s), filter .85s ease-out var(--d, 0s), transform 1.25s cubic-bezier(.22, 1, .36, 1) var(--d, 0s); } .durdu .r, .durdu .in, .durdu .sat > span, .durdu h2 .yazi, .durdu .mad, .durdu .akis span { filter: none; }
+.gor .r, .gor .in, .gor .sat > span, .gor h2 .yazi, .gor .mad, .gor .akis span { opacity: 1; filter: blur(0); transform: none; transition: opacity 1.05s ease-out var(--d, 0s), filter 1.2s ease-out var(--d, 0s), transform 1.7s cubic-bezier(.22, 1, .36, 1) var(--d, 0s); } .durdu .r, .durdu .in, .durdu .sat > span, .durdu h2 .yazi, .durdu .mad, .durdu .akis span { filter: none; }
 /* buğu ilk hesaplandığında ekran takılmasın: kapak dururken görünmez bir parça üstünde bir kez oynatılır */
-#isin { position: fixed; z-index: 6; left: 50%; top: 50%; width: calc(282 * var(--u)); height: calc(330 * var(--u)); margin: calc(-165 * var(--u)) 0 0 calc(-141 * var(--u)); opacity: .012; pointer-events: none; } #isin div { width: 100%; height: 100%; background: url(tarih.webp) 50% / contain no-repeat; animation: isin .85s ease-out .3s 2 both; } @keyframes isin { from { opacity: 0; filter: blur(calc(8 * var(--u))); transform: scale(.955); } to { opacity: 1; filter: blur(0); transform: none; } }
+#isin { position: fixed; z-index: 6; left: 50%; top: 50%; width: calc(282 * var(--u)); height: calc(330 * var(--u)); margin: calc(-165 * var(--u)) 0 0 calc(-141 * var(--u)); opacity: .012; pointer-events: none; } #isin p { position: absolute; left: 20%; top: 20%; width: calc(138 * var(--k)); height: calc(52 * var(--k)); border: 1px solid transparent; border-image: var(--kutu) 104 fill / calc(26 * var(--k)) / calc(12 * var(--k)) stretch; will-change: opacity; } #isin p:nth-child(3) { border-image-source: var(--secim); } #isin p:nth-child(4) { border-image-source: var(--secili); } #isin p:nth-child(5) { border: 0; background: var(--yuvar) 0 0 / 71px, url(dugme.webp) 0 0 / 242px 80px; } #isin b { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: url(harita.webp) 50% / contain no-repeat; will-change: opacity; } #isin b:nth-of-type(2) { background-image: url(levha.webp); } #isin b:nth-of-type(3) { background-image: url(saat.webp); } #isin b:nth-of-type(4) { background-image: url(simgeler.webp); } #isin b:nth-of-type(5) { background-image: url(kart.webp); } .prova * { --d: 0s !important; } #isin .prova { position: fixed; top: 0; left: calc(50% - var(--w) / 2); width: var(--w); height: var(--h); background: none; animation: none; overflow: hidden; } .prova section { position: absolute; top: 0; left: 0; } #isin div { width: 100%; height: 100%; background: url(tarih.webp) 50% / contain no-repeat; animation: isin .85s ease-out .3s 2 both; } @keyframes isin { from { opacity: 0; filter: blur(calc(8 * var(--u))); transform: scale(.955); } to { opacity: 1; filter: blur(0); transform: none; } }
 .sat, .sat > span { display: block; } .sat { padding: .16em .1em; }
 /* adlar ve başlıklar: Great Vibes (sanatsal ama tek bakışta okunur), kalemle yazılır gibi soldan sağa açılır */
 .yazi { display: block; font: 400 1em/1 'Great Vibes', cursive; padding: .3em .45em; margin: -.3em -.45em; -webkit-text-stroke: .35px #74501f; color: var(--alt); background: linear-gradient(172deg, #8a5f2a 20%, #63431c 46%, #946832 60%, #67471f 78%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0 / 240% 100% no-repeat; mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0 / 240% 100% no-repeat; }
@@ -147,7 +150,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
 .sus { display: flex; align-items: center; justify-content: center; gap: calc(9 * var(--u)); width: calc(190 * var(--u)); } .sus svg { flex: none; width: calc(17 * var(--u)); fill: #b88a4c; transform: rotate(-90deg) scale(0); } .gor .sus svg { transform: none; transition: transform 1.3s cubic-bezier(.3, 1.4, .5, 1) var(--d, 0s); }
 .sus::before, .sus::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--cizgi)); transform: scaleX(0); transform-origin: 100% 50%; } .sus::after { background: linear-gradient(-90deg, transparent, var(--cizgi)); transform-origin: 0 50%; } .gor .sus::before, .gor .sus::after { transform: none; transition: transform 1.4s var(--gir) calc(var(--d, 0s) + .15s); }
 .arma { position: relative; width: calc(118 * var(--u)); height: calc(118 * var(--u)); } .arma img { width: 100%; filter: drop-shadow(0 calc(7 * var(--u)) calc(8 * var(--u)) rgba(92, 66, 34, .32)); }
-.sim { width: 1.15em; height: 1.15em; margin-left: -.2em; fill: none; stroke: #a5783d; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.sim { width: 1.1em; height: 1.1em; margin-left: -.2em; fill: none; stroke: #a5783d; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .saatler { display: flex; gap: calc(12 * var(--u)); margin-top: calc(9 * var(--u)); } .saat { position: relative; width: calc(131 * var(--u)); height: calc(87 * var(--u)); display: flex; align-items: center; justify-content: center; font-size: max(17px, calc(22.5 * var(--y))); font-weight: 600; line-height: 1; } .saat img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(6 * var(--u)) calc(7 * var(--u)) rgba(92, 66, 34, .28)); } .saat span { position: relative; } .saat b { display: block; font: 500 calc(27 * var(--y))/1.1 'Bodoni Moda'; color: var(--alt); }
 .levha { position: relative; width: calc(214 * var(--u)); height: calc(322 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .levha > img, .cerceve > img, .adlik > img { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(12 * var(--u)) calc(13 * var(--u)) rgba(92, 66, 34, .3)); }
@@ -172,17 +175,32 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
 #s6 { padding-bottom: calc(50 * var(--u)); } #s6 .sus { margin: calc(14 * var(--u)) 0 calc(4 * var(--u)); } #s6 .buyuk { font: 500 calc(142 * var(--y))/1 'Bodoni Moda'; color: var(--alt); } #s6 .gunyaz { font: italic 500 calc(33 * var(--y))/1 'Cormorant'; margin: calc(2 * var(--u)) 0 calc(20 * var(--u)); }
 .saatler.uc { gap: calc(4 * var(--u)); } .uc .saat { width: calc(101 * var(--u)); height: calc(80 * var(--u)); } .uc .saat b { font-size: calc(29 * var(--y)); min-width: 1.4em; }
 /* katılım ve dilek */
-.form { padding-bottom: calc(40 * var(--u)); } .form .sus { margin: calc(12 * var(--u)) 0 calc(8 * var(--u)); } .form .ack { font: italic 500 calc(24 * var(--y))/1.22 'Cormorant'; } .form form { width: calc(286 * var(--u)); margin-top: calc(14 * var(--u)); display: flex; flex-direction: column; align-items: stretch; gap: calc(12 * var(--u)); }
-.form label { font-size: max(16px, calc(21 * var(--y))); font-weight: 600; line-height: 1.15; } .form input:not([type=radio]), .form textarea { display: block; width: 100%; margin-top: calc(5 * var(--u)); padding: 0 .8em; min-height: max(44px, calc(50 * var(--u))); font: 600 max(18px, calc(22 * var(--y)))/1.3 'Cormorant', serif; color: var(--ink); text-align: center; background: linear-gradient(#fffdf9, #faf4ea); border: 1px solid #c9a673; border-radius: calc(14 * var(--u)); box-shadow: inset 0 1px 4px rgba(110, 80, 40, .16), 0 0 0 calc(3 * var(--u)) rgba(255, 252, 245, .7); resize: none; outline: 0; -webkit-appearance: none; appearance: none; } .form textarea { padding: .5em .8em; height: calc(132 * var(--u)); touch-action: pan-y; }
-.form input:focus, .form textarea:focus { border-color: #8a5f2a; box-shadow: inset 0 1px 4px rgba(110, 80, 40, .16), 0 0 0 calc(3 * var(--u)) rgba(214, 176, 115, .45); }
-.sec { display: flex; gap: calc(9 * var(--u)); } .sec label { flex: 1; position: relative; } .sec label + label { flex: 1.28; } .sec input { position: absolute; opacity: 0; } .sec span { display: flex; align-items: center; justify-content: center; min-height: max(46px, calc(52 * var(--u))); border-radius: calc(14 * var(--u)); border: 1px solid #c9a673; background: rgba(255, 253, 248, .75); font-size: max(16px, calc(20 * var(--y))); transition: background .3s, color .3s, box-shadow .3s; } .sec input:checked + span { background: linear-gradient(165deg, #a87a3f, #7c5427); color: #fffaf0; box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) rgba(94, 68, 36, .3); } .sec input:focus-visible + span { outline: 2px solid #8a5f2a; outline-offset: 3px; }
-.kisi { display: flex; align-items: center; justify-content: space-between; } .kisi span { flex: 1; text-align: left; } .kisi output { font: 500 calc(28 * var(--y))/1 'Bodoni Moda'; color: var(--alt); min-width: 1.6em; } .kisi button { width: max(44px, calc(46 * var(--u))); height: max(44px, calc(46 * var(--u))); border-radius: 50%; border: 1px solid #c9a673; background: linear-gradient(165deg, #fffdf8, #ebdfcb); font: 600 26px/1 'Cormorant'; box-shadow: 0 3px 8px rgba(94, 68, 36, .2); } .kisi.yok { visibility: hidden; }
-.form form .hap { align-self: center; padding: 0 2.2em; margin-top: calc(6 * var(--u)); } .form .tamam { display: none; font: italic 500 calc(28 * var(--y))/1.3 'Cormorant'; margin-top: calc(40 * var(--u)); max-width: calc(290 * var(--u)); } .form.bitti form, .form.bitti .ack { display: none; } .form.bitti .tamam { display: block; animation: belir 1s ease both; } @keyframes belir { from { opacity: 0; transform: translateY(16px); } }
+.form { justify-content: flex-start; padding-top: calc(108 * var(--u) + (var(--h) - 740 * var(--u)) * .42); } #s8 { padding-top: calc(128 * var(--u) + (var(--h) - 740 * var(--u)) * .42); }
+.form h2 { font-size: calc(54 * var(--y)); } .form .sus { margin: calc(9 * var(--u)) 0 calc(7 * var(--u)); } .form .ack { font: italic 500 calc(24.5 * var(--y))/1.2 'Cormorant'; }
+.form form { width: calc(286 * var(--k)); margin-top: calc(9 * var(--u)); display: flex; flex-direction: column; align-items: stretch; gap: calc(10 * var(--u)); }
+.form label, .say > span { font-size: max(16px, calc(21 * var(--y))); font-weight: 600; line-height: 1.15; }
+.form input:not([type=radio]), .form textarea, .tepsi, .sec span, .sec span::after { height: calc(50 * var(--k)); border: 1px solid transparent; border-image: var(--kutu) 104 fill / calc(26 * var(--k)) / calc(12 * var(--k)) stretch; }
+.form input:not([type=radio]), .form textarea { display: block; width: 100%; margin-top: calc(4 * var(--u)); padding: 0 calc(14 * var(--k)); font: 600 max(18px, calc(22 * var(--y)))/1.3 'Cormorant', serif; color: var(--ink); text-align: center; background: none; border-radius: 0; resize: none; outline: 0; -webkit-appearance: none; appearance: none; transition: filter .3s ease; } .form textarea { padding: calc(12 * var(--k)) calc(16 * var(--k)); height: calc(150 * var(--u)); touch-action: pan-y; }
+.form input:focus, .form textarea:focus { filter: drop-shadow(0 0 calc(4 * var(--u)) rgba(196, 140, 62, .75)); } .form ::placeholder { color: #85693f; opacity: 1; font-style: italic; font-weight: 500; }
+.sec, .kisi { display: flex; justify-content: space-between; gap: calc(10 * var(--k)); } .sec label { flex: 1; position: relative; } .sec input { position: absolute; opacity: 0; } .sec span { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; border-image-source: var(--secim); font-size: max(17px, calc(19.8 * var(--y))); font-weight: 700; color: #4a3317; }
+.sec span::after { content: ''; position: absolute; z-index: -1; top: -1px; right: -1px; bottom: -1px; left: -1px; height: auto; border-image-source: var(--secili); opacity: 0; transition: opacity .35s ease; } .sec input:checked + span::after { opacity: 1; } .sec input:focus-visible + span { outline: 2px solid #8a5f2a; outline-offset: 4px; }
+.say { flex: 1; } .say > span { display: block; } .tepsi { margin-top: calc(4 * var(--u)); display: flex; align-items: center; justify-content: space-between; } .tepsi output { font: 500 calc(27 * var(--y))/1 'Bodoni Moda'; color: var(--alt); }
+.tepsi button { position: relative; width: calc(48 * var(--k)); height: calc(50 * var(--k)); touch-action: manipulation; } .tepsi button::before { content: ''; position: absolute; left: 50%; top: 50%; width: calc(55 * var(--k)); height: calc(55 * var(--k)); margin: calc(-27.5 * var(--k)); background: var(--yuvar) 0 0 / 100% 100%; } .tepsi button:active::before { filter: brightness(.94); }
+.tepsi button::after { content: ''; position: absolute; left: 50%; top: 50%; width: calc(14 * var(--k)); height: calc(14 * var(--k)); margin: calc(-7 * var(--k)); background: linear-gradient(#7a5324, #7a5324) 50% / 100% calc(1.8 * var(--k)) no-repeat; } .tepsi button[data-k="1"]::after { background: linear-gradient(#7a5324, #7a5324) 50% / 100% calc(1.8 * var(--k)) no-repeat, linear-gradient(#7a5324, #7a5324) 50% / calc(1.8 * var(--k)) 100% no-repeat; }
+.form .yok { display: none; } .form form .hap { align-self: center; margin-top: calc(6 * var(--u)); } .form .tamam { display: none; font: italic 500 calc(28 * var(--y))/1.3 'Cormorant'; margin-top: calc(90 * var(--u)); max-width: calc(290 * var(--u)); } .form.bitti form, .form.bitti .ack { display: none; } .form.bitti .tamam { display: block; animation: belir 1s ease both; } @keyframes belir { from { opacity: 0; transform: translateY(16px); } }
+/* yazma kartı: klavye açılınca sayfa yerinden oynamaz; kutu büyüyüp ekranın üst yarısına, klavyenin üstüne gelir, bitince yerine döner */
+#yaz { position: fixed; top: 0; left: 0; width: 100%; height: var(--h); z-index: 7; visibility: hidden; pointer-events: none; } #yaz.acik { visibility: visible; pointer-events: auto; }
+.tul { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: radial-gradient(ellipse at 50% 30%, rgba(250, 243, 232, .9), rgba(226, 211, 189, .86)); opacity: 0; will-change: opacity; }
+.kart { position: absolute; left: 50%; top: calc(58 * var(--u)); width: calc(330 * var(--k)); margin-left: calc(-165 * var(--k)); padding: calc(20 * var(--k)) calc(26 * var(--k)) calc(18 * var(--k)); display: flex; flex-direction: column; align-items: center; opacity: 0; will-change: transform, opacity; transform-origin: 50% 50%; }
+.kart::before { content: ''; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; left: 0; border: 1px solid transparent; border-image: url(kart.webp) 150 fill / calc(37.5 * var(--k)) / calc(12 * var(--k)) stretch; }
+.kart h3 { font: 400 calc(43 * var(--k))/1.1 'Great Vibes', cursive; color: var(--alt); padding: 0 .2em; } .kart p { font: italic 500 max(17px, calc(20 * var(--k)))/1.2 'Cormorant', serif; margin: calc(2 * var(--k)) 0 calc(8 * var(--k)); text-align: center; }
+.kart .yer { width: 100%; } .kart input, .kart textarea { display: block; width: 100%; height: calc(52 * var(--k)); padding: 0 calc(16 * var(--k)); border: 1px solid transparent; border-image: var(--kutu) 104 fill / calc(26 * var(--k)) / calc(12 * var(--k)) stretch; background: none; border-radius: 0; outline: 0; resize: none; -webkit-appearance: none; appearance: none; font: 600 max(18px, calc(22 * var(--k)))/1.3 'Cormorant', serif; color: var(--ink); text-align: center; } .kart textarea { height: calc(116 * var(--k)); padding: calc(12 * var(--k)) calc(16 * var(--k)); touch-action: pan-y; overscroll-behavior: contain; }
+.kart ::placeholder { color: #85693f; opacity: 1; font-style: italic; font-weight: 500; } .kart .hap { margin-top: calc(12 * var(--k)); width: calc(180 * var(--k)); height: calc(50 * var(--k)); } .form [readonly] { cursor: pointer; caret-color: transparent; }
 /* kapanış */
 #s9 { padding-bottom: calc(40 * var(--u)); } #s9 .imza { font-size: calc(61 * var(--y)); margin: calc(16 * var(--u)) 0 calc(18 * var(--u)); } #s9 .imza .yazi + .yazi { margin-top: -.42em; } #s9 .soz { font: italic 500 calc(31 * var(--y))/1.28 'Cormorant'; margin: calc(20 * var(--u)) 0 calc(18 * var(--u)); } #s9 .alttar { font-size: calc(23.5 * var(--y)); line-height: 1.3; margin-top: calc(14 * var(--u)); }
 .asagi { position: absolute; bottom: 7.2%; left: 50%; width: 96px; margin-left: -48px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: max(17px, calc(22 * var(--y))); font-weight: 600; gap: calc(6 * var(--u)); } .asagi i { width: 1px; height: calc(30 * var(--u)); background: linear-gradient(transparent, var(--cizgi)); position: relative; } .asagi i::after { content: ''; position: absolute; left: -3px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 8%, #f0dfc4 45%, #b98f55); animation: damla 2.4s cubic-bezier(.6, 0, .4, 1) infinite; } @keyframes damla { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 75% { transform: translateY(calc(30 * var(--u))); opacity: 1; } 100% { transform: translateY(calc(34 * var(--u))); opacity: 0; } }
-#muzik { position: fixed; z-index: 6; top: max(14px, env(safe-area-inset-top)); right: max(14px, calc(50vw - var(--w) / 2 + 14px)); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(160deg, #fffdf8, #ebdecb); box-shadow: 0 0 0 1px #cda86f, 0 4px 12px rgba(94, 68, 36, .25); opacity: 0; pointer-events: none; transition: opacity .8s ease; } .isimler #muzik { opacity: 1; pointer-events: auto; }
-#muzik span { display: flex; gap: 3px; align-items: center; height: 16px; } #muzik span i { width: 2px; height: 100%; background: var(--alt); border-radius: 2px; transform: scaleY(.22); } #muzik[aria-pressed=true] i { animation: ses 1s ease-in-out infinite alternate; } #muzik i:nth-child(2) { animation-delay: -.55s !important; } #muzik i:nth-child(3) { animation-delay: -.25s !important; } #muzik i:nth-child(4) { animation-delay: -.8s !important; } @keyframes ses { to { transform: scaleY(1); } }
+#muzik { --pay: -13px; position: fixed; z-index: 6; top: max(14px, env(safe-area-inset-top)); right: max(14px, calc(50vw - var(--w) / 2 + 14px)); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .8s ease; } .isimler #muzik { opacity: 1; pointer-events: auto; }
+#muzik::before { content: ''; position: absolute; top: var(--pay); right: var(--pay); bottom: var(--pay); left: var(--pay); background: var(--yuvar) 0 0 / 100% 100%; } #muzik span { position: relative; display: flex; gap: 3px; align-items: center; height: 16px; } #muzik span i { width: 2px; height: 100%; background: var(--alt); border-radius: 2px; transform: scaleY(.22); } #muzik[aria-pressed=true] i { animation: ses 1s ease-in-out infinite alternate; } #muzik i:nth-child(2) { animation-delay: -.55s !important; } #muzik i:nth-child(3) { animation-delay: -.25s !important; } #muzik i:nth-child(4) { animation-delay: -.8s !important; } @keyframes ses { to { transform: scaleY(1); } }
 /* video oynamazsa: resimden iki kanat */
 .kanat { display: none; } .yedek .kanat { display: block; } #sahne .kanat { width: 50%; background: url(kapi.jpg) 0 0 / 200% 100%; transform-origin: 0 50%; } #sahne .kanat + .kanat { left: 50%; background-position: 100% 0; transform-origin: 100% 50%; } .yedek .kanat { animation: kanat1 2.4s cubic-bezier(.45, .05, .15, 1) forwards; } .yedek .kanat + .kanat { animation-name: kanat2; } @keyframes kanat1 { to { transform: perspective(900px) rotateY(-108deg); } } @keyframes kanat2 { to { transform: perspective(900px) rotateY(108deg); } }
 #yan { display: none; } @media (min-aspect-ratio: 3/2) and (max-height: 500px) and (pointer: coarse) { #yan { display: grid; place-content: center; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; background: #efe6d8; font: italic 500 26px 'Cormorant'; text-align: center; } }
@@ -192,7 +210,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
 <body>
 <div id="sahne" aria-hidden="true"><img id="kapi" src="kapi.jpg" alt=""><video id="film" src="acilis.mp4" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1"></video><div id="son"><div id="duvar"><img src="duvar.jpg" alt=""></div><div id="dantel"><img src="dantel-ust.webp" alt=""><img src="dantel-alt.webp" alt=""></div></div><div class="kanat"></div><div class="kanat"></div><div id="huzme"></div><canvas id="toz"></canvas></div>
 
-<main id="kap" tabindex="-1" inert>
+<main id="kap" tabindex="-1" inert><div id="serit">
   <section id="s1"><div class="sus" style="--d:.2s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><div class="ic"><h1 class="isim" id="isim1"></h1><p class="ve r" style="--d:1.75s">ve</p><div class="isim" id="isim2"></div></div>
     <div class="dizi alt" style="--d:3.1s"><i class="inci"></i><i class="inci"></i><i class="inci"></i></div><p class="tar"><span class="sat" style="--d:3.25s"><span data-m="uzun"></span></span></p>
     <button class="asagi r" style="--d:4.1s" aria-label="Sonraki sayfa"><span>Kaydırın</span><i></i></button></section>
@@ -208,14 +226,25 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
   <section id="s6"><h2><span class="yazi" style="--s:1.3s">Geri Sayım</span></h2><div class="sus ust" style="--d:.25s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><p class="buyuk r" style="--d:.35s" id="gunsay"></p><p class="gunyaz r" style="--d:.5s">gün kaldı</p>
     <div class="saatler uc"><div class="saat in" style="--d:.65s"><img src="saat.webp" alt=""><span><b id="sa"></b>saat</span></div><div class="saat in" style="--d:.78s"><img src="saat.webp" alt=""><span><b id="dk"></b>dakika</span></div><div class="saat in" style="--d:.91s"><img src="saat.webp" alt=""><span><b id="sn"></b>saniye</span></div></div><button class="asagi r" style="--d:1.6s" aria-label="Sonraki sayfa"><i></i></button></section>
   <section id="s5"><h2><span class="yazi" style="--s:1.3s">Program</span></h2><div class="sus ust" style="--d:.25s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><ol class="akis" id="akis"></ol><button class="asagi r" style="--d:1.6s" aria-label="Sonraki sayfa"><i></i></button></section>
-    <section id="s9"><div class="arma in"><img src="arma.webp" alt=""><div class="parlat" style="--m:url(arma.webp)"></div></div><p class="imza"><span class="yazi" style="--d:.3s;--s:1.4s" data-m="ilk"></span><span class="yazi" style="--d:1.1s;--s:1.2s" data-m="iki"></span></p>
+  <section id="s7" class="form"><h2><span class="yazi" style="--s:1.2s">Katılımınız</span></h2><div class="sus ust" style="--d:.2s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><p class="ack r" style="--d:.3s">Sizi aramızda görmek isteriz.</p>
+    <form id="lcv" autocomplete="on"><label class="r" style="--d:.42s">Adınız soyadınız<input name="ad" autocomplete="name" maxlength="60" required></label>
+      <div class="sec r" style="--d:.54s" role="radiogroup" aria-label="Katılım"><label><input type="radio" name="gelir" value="evet" required><span>Geliyorum</span></label><label><input type="radio" name="gelir" value="hayir"><span>Gelemiyorum</span></label></div>
+      <div class="kisi r" style="--d:.66s"><div class="say"><span id="yet">Yetişkin</span><div class="tepsi"><button type="button" data-k="-1" aria-label="Yetişkin azalt"></button><output aria-labelledby="yet" data-en="1">1</output><button type="button" data-k="1" aria-label="Yetişkin artır"></button></div></div><div class="say"><span id="coc">Çocuk</span><div class="tepsi"><button type="button" data-k="-1" aria-label="Çocuk azalt"></button><output aria-labelledby="coc" data-en="0">0</output><button type="button" data-k="1" aria-label="Çocuk artır"></button></div></div></div>
+      <label class="r yemek" style="--d:.76s">Yemek notu<input name="yemek" maxlength="120" placeholder="Alerji, vejetaryen gibi" autocomplete="off" readonly data-kart="Yemek notu" data-ack="Alerjiniz varsa buraya yazın."></label>
+      <button class="hap r" style="--d:.8s">Gönder</button></form><p class="tamam" role="status"></p><button class="asagi r" style="--d:1.6s" aria-label="Sonraki sayfa"><i></i></button></section>
+  <section id="s8" class="form"><h2><span class="yazi" style="--s:1.2s">Dilekleriniz</span></h2><div class="sus ust" style="--d:.2s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><p class="ack r" style="--d:.3s">Bize bırakacağınız birkaç satır,<br>bu günün en güzel hatırası olacak.</p>
+    <form id="dilek"><label class="r" style="--d:.42s">Adınız soyadınız<input name="ad" autocomplete="name" maxlength="60" required></label>
+      <label class="r" style="--d:.54s">Mesajınız<textarea name="mesaj" rows="4" maxlength="600" readonly data-kart="Mesajınız" data-ack="İçinizden geldiği gibi yazın."></textarea></label>
+      <button class="hap r" style="--d:.7s">Gönder</button></form><p class="tamam" role="status"></p><button class="asagi r" style="--d:1.6s" aria-label="Sonraki sayfa"><i></i></button></section>
+  <section id="s9"><div class="arma in"><img src="arma.webp" alt=""><div class="parlat" style="--m:url(arma.webp)"></div></div><p class="imza"><span class="yazi" style="--d:.3s;--s:1.4s" data-m="ilk"></span><span class="yazi" style="--d:1.1s;--s:1.2s" data-m="iki"></span></p>
     <div class="dizi" style="--d:.9s"><i class="inci"></i><i class="inci"></i><i class="inci"></i></div><p class="soz r" style="--d:1.2s">Orada olmanız,<br>bu günü tamamlayacak.</p><div class="sus" style="--d:1.5s"><svg viewBox="0 0 24 24"><path d="M12 1C12.6 8.6 15.4 11.4 23 12 15.4 12.6 12.6 15.4 12 23 11.4 15.4 8.6 12.6 1 12 8.6 11.4 11.4 8.6 12 1Z"/></svg></div><p class="alttar r" style="--d:1.7s"><span data-m="uzun"></span><br><span data-m="mekan"></span></p></section>
-</main>
+</div></main>
 <div id="on" aria-hidden="true"><img src="cerceve.webp" alt=""><div id="ray"><b></b></div></div>
 
 <button id="ac" aria-label="Davetiyeyi aç"><span id="parla"></span><span class="alti"><span class="hap">Davetiyeyi aç</span></span></button>
 <button id="muzik" aria-label="Müzik" aria-pressed="false"><span><i></i><i></i><i></i><i></i></span></button>
-<div id="isin" aria-hidden="true"><div></div></div>
+<div id="yaz" aria-hidden="true" inert><div class="tul"></div><div class="kart" role="dialog" aria-modal="true" aria-labelledby="yb" aria-describedby="ya"><h3 id="yb"></h3><p id="ya"></p><div class="yer"></div><button type="button" class="hap">Tamam</button></div></div>
+<div id="isin" aria-hidden="true"><div></div><p></p><p></p><p></p><p></p><b></b><b></b><b></b><b></b><b></b></div>
 <div id="yan">Davetiye dik ekran için hazırlandı.<br>Telefonunuzu çevirin.</div>
 <audio id="ses" src="muzik.mp3" loop preload="none"></audio>
 
@@ -238,7 +267,7 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
     { saat: '21.30', ad: 'Pasta', simge: 'pasta' },
     { saat: '22.00', ad: 'Müzik ve eğlence', simge: 'eglence' }
   ],
-  formlar: 'tasarim',
+  formlar: 'yakinda',
   lcvSonTarih: '26 Haziran',
   telefon: { ad: '', no: '' }
 };
@@ -283,13 +312,36 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
   // telefonda yazılar büyütülmüşse sayfa taşmasın
   var olc = el('span'); olc.style.cssText = 'position:absolute;visibility:hidden;font-size:100px'; document.body.append(olc); var oran = parseFloat(getComputedStyle(olc).fontSize) / 100; olc.remove(); if (oran > 1.03) kok.style.setProperty('--oran', oran.toFixed(3));
 
-  // katılım ve dilek sayfaları şimdilik tasarım: davet.js'te formlar 'tasarim' iken yalnız burada görünür, yayın paketine konmaz (duvak-paket.py)
+  // yazma kartı
+  (function () {
+    var y = $('yaz'), k = y.querySelector('.kart'), tul = y.querySelector('.tul'), yer = y.querySelector('.yer'), alan, kut, acik = 0, an = [];
+    var EGRI = 'cubic-bezier(.22, 1, .36, 1)', CIK = 'cubic-bezier(.4, 0, .2, 1)';
+    function konumu() { var a = alan.getBoundingClientRect(), b = { w: k.offsetWidth, h: k.offsetHeight, t: k.offsetTop, l: k.offsetLeft }, o = a.width / b.w; return 'translate3d(' + (a.left + a.width / 2 - b.l - b.w / 2).toFixed(1) + 'px,' + (a.top + a.height / 2 - b.t - b.h / 2).toFixed(1) + 'px,0) scale(' + (o * .96).toFixed(3) + ')'; }
+    function oynat(ac, bitti) {
+      var once = [getComputedStyle(k).opacity, getComputedStyle(k).transform, getComputedStyle(tul).opacity, getComputedStyle(alan).opacity], son = konumu(); an.forEach(function (a) { a.cancel(); });
+      var s = az ? 1 : ac ? 620 : 480, e = ac ? EGRI : CIK, f = { duration: s, easing: e, fill: 'both' };
+      if (!k.animate) { k.style.opacity = tul.style.opacity = ac ? 1 : 0; return bitti && bitti(); }
+      an = [k.animate([{ transform: once[1] === 'none' ? (ac ? son : 'none') : once[1] }, { transform: ac ? 'none' : son }], f), k.animate([{ opacity: once[0] }, { opacity: ac ? 1 : 0 }], { duration: az ? 1 : ac ? 260 : 300, delay: ac || az ? 0 : 180, easing: 'ease-out', fill: 'both' }), tul.animate([{ opacity: once[2] }, { opacity: ac ? 1 : 0 }], { duration: az ? 1 : s, easing: 'ease-out', fill: 'both' }), alan.animate([{ opacity: once[3] }, { opacity: ac ? 0 : 1 }], { duration: az ? 1 : 240, delay: ac || az ? 0 : 240, easing: 'ease-out', fill: 'both' })];
+      if (bitti) an[0].onfinish = bitti;
+    }
+    function ac(a) {
+      if (acik || y.classList.contains('acik')) return; acik = 1; alan = a; dondur(); $('yb').textContent = a.dataset.kart; $('ya').textContent = a.dataset.ack;
+      kut = document.createElement(a.tagName); kut.maxLength = a.maxLength; kut.placeholder = a.placeholder; kut.value = a.value; kut.setAttribute('aria-labelledby', 'yb'); kut.autocomplete = 'off'; if (a.tagName === 'INPUT') kut.enterKeyHint = 'done';
+      kut.addEventListener('input', function () { alan.value = kut.value; }); kut.addEventListener('keydown', function (e) { if (e.key === 'Escape' || (e.key === 'Enter' && kut.tagName === 'INPUT' && !e.isComposing)) { e.preventDefault(); kapat(); } });
+      yer.textContent = ''; yer.appendChild(kut); y.inert = false; y.removeAttribute('aria-hidden'); y.classList.add('acik'); kap.inert = true; oynat(1); kut.focus({ preventScroll: true });
+    }
+    function kapat() { if (!acik) return; acik = 0; alan.value = kut.value; kut.blur(); oynat(0, function () { an.forEach(function (a) { a.cancel(); }); an = []; y.classList.remove('acik'); y.inert = true; y.setAttribute('aria-hidden', 'true'); kap.inert = false; coz(); }); }
+    document.querySelectorAll('[data-kart]').forEach(function (a) { a.addEventListener('click', function () { ac(a); }); a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ac(a); } }); });
+    k.querySelector('.hap').addEventListener('click', kapat); tul.addEventListener('click', kapat); y.addEventListener('touchmove', function (e) { if (!(e.target === kut && kut.scrollHeight > kut.clientHeight + 2) && e.cancelable) e.preventDefault(); }, { passive: false }); window.kartAc = ac;
+  })();
+
+  // katılım ve dilek sayfaları görünür ama yanıtlar henüz bir yere gitmez (davet.js: formlar 'yakinda'); gönderen kişiye bu açıkça söylenir
   if (!D.formlar) document.querySelectorAll('.form').forEach(function (f) { f.remove(); });
   document.querySelectorAll('.form').forEach(function (b) {
-    var f = b.querySelector('form'), n = 1, kisi = f.querySelector('.kisi');
-    f.addEventListener('click', function (e) { var k = e.target.dataset.k; if (k) { n = Math.max(1, Math.min(8, n + +k)); f.querySelector('output').value = n; } });
-    f.addEventListener('change', function (e) { if (e.target.name === 'gelir') kisi.classList.toggle('yok', e.target.value === 'hayir'); });
-    f.addEventListener('submit', function (e) { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); b.querySelector('.tamam').textContent = 'Teşekkür ederiz. (Tasarım önizlemesi: yanıt kaydedilmedi.)'; b.classList.add('bitti'); });
+    var f = b.querySelector('form');
+    f.addEventListener('click', function (e) { var k = +e.target.dataset.k; if (k) { var o = e.target.parentNode.querySelector('output'); o.value = Math.max(+o.dataset.en, Math.min(9, +o.value + k)); } });
+    f.addEventListener('change', function (e) { if (e.target.name === 'gelir') f.querySelectorAll('.kisi, .yemek').forEach(function (a) { a.classList.toggle('yok', e.target.value === 'hayir'); }); });
+    f.addEventListener('submit', function (e) { e.preventDefault(); var ms = b.querySelector('[name=mesaj]'); if (ms && !ms.value.trim()) return window.kartAc(ms); if (document.activeElement) document.activeElement.blur(); b.querySelector('.tamam').textContent = b.id === 's7' ? 'Yanıtlar henüz alınmıyor. Bu bölüm yakında açılacak.' : 'Dilekler henüz alınmıyor. Bu bölüm yakında açılacak.'; b.classList.add('bitti'); });
   });
 
   // geri sayım
@@ -297,47 +349,66 @@ h2 { font: 400 calc(59 * var(--y))/1 'Great Vibes', cursive; }
   function say() { var k = Math.max(0, Math.floor((new Date(D.baslangic) - Date.now()) / 1000)); $('gunsay').textContent = Math.floor(k / 86400); $('sa').textContent = iki2(Math.floor(k / 3600) % 24); $('dk').textContent = iki2(Math.floor(k / 60) % 60); $('sn').textContent = iki2(k % 60); }
   say(); setInterval(say, 1000);
 
-  // kaydırma: telefonun kendi kaydırması. Sayfa parmağı birebir izler, tam ekranda durur; yeni sayfa yerine otururken belirir
-  var kap = $('kap'), hepsi = [].slice.call(document.querySelectorAll('section')), SON = hepsi.length - 1;
+  // kaydırma: sayfa parmağı birebir izler; bırakınca elin hızından yumuşakça devralır, ağır ağır süzülüp tam ekranda oturur (hız: AGIR)
+  var kap = $('kap'), serit = $('serit'), hepsi = [].slice.call(document.querySelectorAll('section')), SON = hepsi.length - 1;
   hepsi.forEach(function (s, k) {
     var n = el('i'); n.style.top = k / SON * 100 + '%'; $('ray').insertBefore(n, $('ray').lastChild);
-    if (k) [].forEach.call(s.querySelectorAll('[style*="--d"]'), function (e) { e.style.setProperty('--d', (parseFloat(e.style.getPropertyValue('--d')) * .55).toFixed(2) + 's'); });
+    if (k) [].forEach.call(s.querySelectorAll('[style*="--d"]'), function (e) { e.style.setProperty('--d', (parseFloat(e.style.getPropertyValue('--d')) * .72).toFixed(2) + 's'); });
   });
   var ref = 1, rayBoy = 1, konum = 0, hiz = 0, bekliyor = 0, sayfa = 0, basla = 0;
-  function olcul() { if (!(window.CSS && CSS.supports && CSS.supports('height', '100dvh'))) { kok.style.setProperty('--h', innerHeight + 'px'); kok.style.setProperty('--u', 'min(calc(var(--w) / 390), ' + innerHeight / 740 + 'px)'); } ref = hepsi[0].offsetHeight || 1; rayBoy = $('ray').offsetHeight; kur(); }
-  function kur() {
-    bekliyor = 0; var once = konum; konum = kap.scrollTop / ref; hiz = (konum - once) * 60;
+  var AGIR = { ilk: 2.4, son: 5.2, sure: .9, hiz: 1.5 }, x = 0, v = 0, hedef = 0, tut = 0, sonZ0 = 0, gecen = 0;  // ilk/son küçüldükçe yavaşlar; hiz: bırakılan andaki en yüksek hız (kalan yol / sn)
+  // klavye açılınca ölçüler donar (sayfa sıkışmaz); ekran gerçekten kısalıyorsa yazılan kutu görünen yere kaydırılır
+  var donuk = 0, kay = 0; function yaziMi(e) { return (e.tagName === 'TEXTAREA' && !e.readOnly) || (e.tagName === 'INPUT' && e.type !== 'radio' && !e.readOnly); }
+  function kayBul() { var a = document.activeElement; kay = 0; if (yaziMi(a) && innerHeight < ref - 80) { var r = a.getBoundingClientRect(), t = r.bottom - hepsi[hedef].getBoundingClientRect().top; if (kap.contains(a)) kay = Math.max(0, t + 14 - innerHeight); } uyan(); }
+  function dondur() { if (donuk) return; donuk = 1; var en = hepsi[0].offsetWidth; kok.style.setProperty('--h', ref + 'px'); kok.style.setProperty('--w', en + 'px'); kok.style.setProperty('--u', Math.min(en / 390, ref / 740) + 'px'); }
+  function coz() { if (!donuk || yaziMi(document.activeElement)) return; donuk = 0; kay = 0; ['--h', '--w', '--u'].forEach(function (k) { kok.style.removeProperty(k); }); scrollTo(0, 0); olcul(); }
+  function olcul() { if (donuk) return kayBul(); if (!(window.CSS && CSS.supports && CSS.supports('height', '100dvh'))) { kok.style.setProperty('--h', innerHeight + 'px'); kok.style.setProperty('--u', 'min(calc(var(--w) / 390), ' + innerHeight / 740 + 'px)'); } ref = hepsi[0].offsetHeight || 1; rayBoy = $('ray').offsetHeight; x = hedef * ref; v = 0; kur(performance.now()); }
+  function kur(z) {
+    bekliyor = 0; var dt = Math.min(.05, Math.max(0, (z - sonZ0) / 1000)), son = hedef * ref, once = konum; sonZ0 = z;
+    if (!tut && x !== son) {
+      for (var n = 8, h = dt / n; n--;) { gecen += h; var w = AGIR.ilk + (AGIR.son - AGIR.ilk) * Math.min(1, gecen / AGIR.sure); v += (w * w * (son - x) - 2 * w * v) * h; x += v * h; }
+      if (Math.abs(son - x) < .25 && Math.abs(v) < 6) { x = son; v = 0; } else uyan();
+    }
+    konum = x / ref; hiz = (konum - once) * 60; serit.style.transform = 'translate3d(0,' + -(x + kay) + 'px,0)';
     $('ray').lastChild.style.transform = 'translate3d(0,' + (Math.max(0, Math.min(1, konum / SON)) * rayBoy).toFixed(2) + 'px,0)';
-    if (basla) hepsi.forEach(function (s, i) { if (Math.abs(konum - i) < .78 && !s.classList.contains('gor')) { s.classList.add('gor'); setTimeout(function () { s.classList.add('durdu'); }, i ? 3200 : 6500); } });
+    if (basla) hepsi.forEach(function (s, i) { if (Math.abs(konum - i) < .78 && !s.classList.contains('gor')) { s.classList.add('gor'); setTimeout(function () { s.classList.add('durdu'); }, i ? 4600 : 6500); } });
     var y = Math.round(konum); if (y !== sayfa && Math.abs(konum - y) < .02) { sayfa = y; var od = document.activeElement; if (od && /INPUT|TEXTAREA/.test(od.tagName) && !hepsi[y].contains(od)) od.blur(); if (navigator.vibrate && dokundu) try { navigator.vibrate(7); } catch (e) {} }
   }
   function uyan() { if (!bekliyor) { bekliyor = 1; requestAnimationFrame(kur); } }
-  kap.addEventListener('scroll', uyan, { passive: true }); addEventListener('resize', function () { var i = sayfa; olcul(); if (!/INPUT|TEXTAREA/.test((document.activeElement || kap).tagName)) kap.scrollTop = i * ref; });
-  window.konumAyarla = function (f) { dokundu = 1; kap.style.scrollSnapType = f % 1 ? 'none' : ''; kap.scrollTop = f * ref; };
+  function suz(n, hizi) { hedef = Math.max(0, Math.min(SON, n)); var k = hedef * ref - x; if (az) { x = hedef * ref; v = 0; return uyan(); } var enc = Math.abs(k) * AGIR.hiz; v = Math.max(-enc, Math.min(enc, hizi || 0)); gecen = 0; sonZ0 = performance.now(); uyan(); }
+  function git(yon) { var vv = v; suz(hedef + yon); if (vv * (hedef * ref - x) > 0) v = vv; }
+  addEventListener('resize', function () { if (!tut) olcul(); });
+  window.konumAyarla = function (f) { dokundu = 1; tut = 0; hedef = Math.round(f); x = f * ref; v = 0; if (f % 1) tut = 1; uyan(); }; window.konumOku = function () { return x / ref; };
 
-  // düğme, tekerlek ve klavye: aynı yolu ağır bir eğriyle yürür; ekrana dokununca bırakır
-  var donus = 0;
-  function birak() { if (donus) { cancelAnimationFrame(donus); donus = 0; kap.style.scrollSnapType = ''; } }
-  function git(yon, kisa) {
-    var n = Math.max(0, Math.min(SON, Math.round(kap.scrollTop / ref) + yon)), a = kap.scrollTop, b = n * ref, z0 = performance.now(), sure = kisa ? 640 : 950; birak(); if (Math.abs(a - b) < 1) return;
-    if (az) { kap.scrollTop = b; return; } if ('scrollBehavior' in kok.style) { kap.scrollTo({ top: b, behavior: 'smooth' }); return; }
-    kap.style.scrollSnapType = 'none';
-    (function yuru(z) { var t = Math.max(0, Math.min(1, (z - z0) / sure)), e = kisa ? 1 - Math.pow(1 - t, 3) : t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; kap.scrollTop = a + (b - a) * e; if (t < 1) donus = requestAnimationFrame(yuru); else { donus = 0; kap.style.scrollSnapType = ''; } })(z0);
-  }
-  // yavaş ve yarım çekiş: tarayıcı sayfayı geri çekmeye başlarsa çekilen yöne tamamlanır
-  var ilkSayfa = 0, sonY = 0, yonu = 0, bekci = 0;
-  kap.addEventListener('touchstart', function (e) { dokundu = 1; clearInterval(bekci); birak(); ilkSayfa = Math.round(kap.scrollTop / ref); sonY = e.touches[0].clientY; yonu = 0; }, { passive: true });
-  kap.addEventListener('touchmove', function (e) { var y = e.touches[0].clientY; if (Math.abs(y - sonY) > 1) { yonu = y < sonY ? 1 : -1; sonY = y; } }, { passive: true });
-  kap.addEventListener('touchend', function (e) {
-    if (e.touches.length) return; var a = kap.scrollTop, m = a / ref - ilkSayfa, y = m > 0 ? 1 : -1, n = 0; if (Math.abs(m) < .12 || Math.abs(m) >= .5 || yonu !== y) return;
-    bekci = setInterval(function () { var g = (kap.scrollTop - a) * y; if (g < -1) { clearInterval(bekci); git(y, 1); } else if (g > 6 || ++n > 25) clearInterval(bekci); }, 16);
+  // parmak: ilk 7 pikselde yön belli olur (yana çekiş ve düz dokunuş sayfayı oynatmaz), sonra sayfa parmağa yapışır
+  var y0 = 0, x0 = 0, bas = 0, cek = 0, iz = [], kayiyordu = 0;
+  function sinir(p) { var en = SON * ref; return p < 0 ? p * .28 : p > en ? en + (p - en) * .28 : p; }
+  kap.addEventListener('touchstart', function (e) {
+    dokundu = 1; if (e.touches.length > 1) { if (tut) { tut = 0; suz(hedef); } cek = -1; return; }
+    var T = e.target; cek = T.tagName === 'TEXTAREA' && T.scrollHeight > T.clientHeight + 2 && document.activeElement === T ? -1 : 0; if (cek) return;
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; bas = x; kayiyordu = Math.abs(hedef * ref - x) > ref * .04; tut = 1; v = 0; iz = [[e.timeStamp, y0]];
   }, { passive: true });
+  kap.addEventListener('touchmove', function (e) {
+    if (cek < 0 || !tut) return; var t = e.touches[0], dy = t.clientY - y0, dx = t.clientX - x0;
+    if (!cek) { if (Math.abs(dy) < 7 && Math.abs(dx) < 7) return; if (Math.abs(dx) > Math.abs(dy) * 1.2) { cek = -1; tut = 0; suz(hedef); return; } cek = 1; y0 += dy > 0 ? 7 : -7; dy = t.clientY - y0; }
+    if (e.cancelable) e.preventDefault(); iz.push([e.timeStamp, t.clientY]); if (iz.length > 12) iz.shift(); x = sinir(bas - dy); uyan();
+  }, { passive: false });
+  function birak(e) {
+    if (!tut || (e.touches && e.touches.length)) return; tut = 0; if (cek < 1) { if (kayiyordu && e.cancelable && e.type === 'touchend') e.preventDefault(); return suz(hedef); }
+    var s = iz[iz.length - 1], i = iz.length - 1; while (i > 0 && s[0] - iz[i - 1][0] < 90) i--; var gec = e.timeStamp - s[0] > 90, hz = gec || s[0] === iz[i][0] ? 0 : (iz[i][1] - s[1]) / (s[0] - iz[i][0]) * 1000;
+    var m = (x - bas) / ref, yon = Math.abs(hz) > 160 ? (hz > 0 ? 1 : -1) : Math.abs(m) > .14 ? (m > 0 ? 1 : -1) : 0; if (yon * m < 0 && Math.abs(m) > .03) yon = 0;
+    suz(hedef + yon, hz);
+  }
+  kap.addEventListener('touchend', birak); kap.addEventListener('touchcancel', birak);
+  kap.addEventListener('focusout', function () { kay = 0; uyan(); setTimeout(coz, 450); }); kap.addEventListener('focusin', function (e) { kap.scrollTop = 0; if (yaziMi(e.target)) { dondur(); kayBul(); } for (var i = 0; i <= SON; i++) if (hepsi[i].contains(e.target) && i !== hedef) suz(i); }); kap.addEventListener('scroll', function () { kap.scrollTop = 0; });
   document.querySelectorAll('.asagi').forEach(function (a) { a.addEventListener('click', function () { git(1); }); });
-  var tek = 0, sonOlay = 0; kap.addEventListener('wheel', function (e) { e.preventDefault(); var z = Date.now(), ara = z - sonOlay; sonOlay = z; if (z - tek < 1000 || ara < 150 || Math.abs(e.deltaY) < 8) return; tek = z; git(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  var tek = 0, sonOlay = 0; addEventListener('wheel', function (e) { if (kap.inert || e.ctrlKey) return; var z = Date.now(), ara = z - sonOlay; sonOlay = z; if (z - tek < 1100 || ara < 150 || Math.abs(e.deltaY) < 8) return; tek = z; git(e.deltaY > 0 ? 1 : -1); }, { passive: true });
   addEventListener('keydown', function (e) { var y = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (y && !kap.inert && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); dokundu = 1; git(y); } });
   // ilk sayfada beklenirse sayfa bir kez hafifçe yükselip iner: kaydırılabildiğini gösterir
-  var dokundu = 0; function goster() { if (az || dokundu || kap.scrollTop > 2 || !hepsi[0].animate) return; hepsi[0].animate([{ transform: 'none' }, { transform: 'translateY(-6%)', easing: 'cubic-bezier(.5, 0, .3, 1)' }, { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(.4, 0, .4, 1)' }); }
+  var dokundu = 0; function goster() { if (az || dokundu || x > 2 || !hepsi[0].animate) return; hepsi[0].animate([{ transform: 'none' }, { transform: 'translateY(-6%)', easing: 'cubic-bezier(.5, 0, .3, 1)' }, { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(.4, 0, .4, 1)' }); }
 
+  // ısınma: sayfaların kopyası kapı kapalıyken görünmeden bir kez çizilir; ekran kartı hazırlığı ilk kaydırmada takılma yapmasın
+  setTimeout(function () { var k = document.createElement('div'); k.className = 'prova'; [1, 2, 3, 4, 5, 8].forEach(function (i) { var c = hepsi[i].cloneNode(true); k.appendChild(c); }); $('isin').appendChild(k); setTimeout(function () { [].forEach.call(k.children, function (c) { c.classList.add('gor'); }); }, 120); }, 250);
   setTimeout(function () { $('isin').remove(); }, 2600);
 
   // açılış
